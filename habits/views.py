@@ -1,6 +1,7 @@
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
+
 from .models import Habit
 from .paginators import HabitPagination
 from .permissions import IsOwner
@@ -9,6 +10,7 @@ from .serializers import HabitSerializer
 
 class HabitListCreateAPIView(generics.ListCreateAPIView):
     """Список привычек текущего пользователя с пагинацией и создание новой привычки."""
+
     serializer_class = HabitSerializer
     pagination_class = HabitPagination
     permission_classes = [IsAuthenticated]
@@ -22,6 +24,7 @@ class HabitListCreateAPIView(generics.ListCreateAPIView):
 
 class PublicHabitListAPIView(generics.ListAPIView):
     """Список публичных привычек (только для чтения)."""
+
     serializer_class = HabitSerializer
     pagination_class = HabitPagination
     permission_classes = [IsAuthenticated]
@@ -39,6 +42,7 @@ class PublicHabitListAPIView(generics.ListAPIView):
 
 class HabitRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     """Просмотр, редактирование и удаление конкретной привычки владельцем."""
+
     serializer_class = HabitSerializer
     permission_classes = [IsAuthenticated, IsOwner]
 

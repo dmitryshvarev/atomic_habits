@@ -12,9 +12,7 @@ class Habit(models.Model):
     place = models.CharField(max_length=255, verbose_name="Место")
     time = models.TimeField(verbose_name="Время")
     action = models.CharField(max_length=255, verbose_name="Действие")
-    is_pleasant = models.BooleanField(
-        default=False, verbose_name="Признак приятной привычки"
-    )
+    is_pleasant = models.BooleanField(default=False, verbose_name="Признак приятной привычки")
     related_habit = models.ForeignKey(
         "self",
         on_delete=models.SET_NULL,
@@ -22,21 +20,11 @@ class Habit(models.Model):
         blank=True,
         verbose_name="Связанная привычка",
     )
-    periodicity = models.PositiveSmallIntegerField(
-        default=1, verbose_name="Периодичность (в днях)"
-    )
-    reward = models.CharField(
-        max_length=255, null=True, blank=True, verbose_name="Вознаграждение"
-    )
-    duration = models.PositiveSmallIntegerField(
-        verbose_name="Время на выполнение (в секундах)"
-    )
-    is_public = models.BooleanField(
-        default=False, verbose_name="Признак публичности"
-    )
-    last_reminder = models.DateField(
-        null=True, blank=True, verbose_name="Дата последнего напоминания"
-    )
+    periodicity = models.PositiveSmallIntegerField(default=1, verbose_name="Периодичность (в днях)")
+    reward = models.CharField(max_length=255, null=True, blank=True, verbose_name="Вознаграждение")
+    duration = models.PositiveSmallIntegerField(verbose_name="Время на выполнение (в секундах)")
+    is_public = models.BooleanField(default=False, verbose_name="Признак публичности")
+    last_reminder = models.DateField(null=True, blank=True, verbose_name="Дата последнего напоминания")
 
     class Meta:
         verbose_name = "Привычка"

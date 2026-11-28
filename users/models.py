@@ -21,9 +21,7 @@ class UserManager(BaseUserManager):
 class User(AbstractUser):
     username = None
     email = models.EmailField(unique=True, verbose_name="Электронная почта")
-    tg_chat_id = models.CharField(
-        max_length=50, blank=True, null=True, verbose_name="Telegram Chat ID"
-    )
+    tg_chat_id = models.CharField(max_length=50, blank=True, null=True, verbose_name="Telegram Chat ID")
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []

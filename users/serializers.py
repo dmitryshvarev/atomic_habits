@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from .models import User
 
 
@@ -14,6 +15,4 @@ class UserRegisterSerializer(serializers.ModelSerializer):
 
 
 class TelegramBindSerializer(serializers.Serializer):
-    tg_chat_id = serializers.CharField(
-        max_length=50, help_text="Chat ID пользователя в Telegram"
-    )
+    tg_chat_id = serializers.CharField(max_length=50, help_text="Chat ID пользователя в Telegram")
