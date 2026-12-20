@@ -41,10 +41,12 @@ jobs:
       - name: Configure Poetry & Install dependencies
         run: |
           poetry config virtualenvs.create false
-          poetry install --no-root
+          poetry install --with lint,dev --no-root
 
-      - name: Run Flake8 linter
-        run: flake8 . --exclude=.venv,migrations --max-line-length=120
+      - name: Run Ruff linter and formatter check
+        run: |
+          ruff check .
+          ruff format --check .
 
       - name: Run Django tests with coverage
         env:

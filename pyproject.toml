@@ -38,6 +38,11 @@ dev = [
 
 [tool.ruff]
 line-length = 119
+exclude = [
+    ".venv",
+    "venv",
+    "*/migrations/*",
+]
 
 [tool.ruff.lint]
 # E, F — базовые правила flake8; I — сортировка импортов (isort)
